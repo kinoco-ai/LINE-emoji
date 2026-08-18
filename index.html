@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light">
+<title>LINE絵文字 をつくってみよう！販売スタートブック</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+    --paper:#FBF6EC;
+    --paper-soft:#F3ECDC;
+    --ink:#33302A;
+    --ink-soft:#6B6459;
+    --teal:#2B4C7E;       /* さっき変更した紺色 */
+    --teal-deep:#1B335A;
+    --coral:#D0AF4C;      /* ← ここをからし色に変更 */
+    --coral-deep:#B38F36; /* ← ここを引き締まった濃いからし色に変更 */
+    --line:#E3D8C2;
+    --radius:18px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;color-scheme:light;}
+  html,body{background:var(--paper) !important;}
+  body{
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Noto Sans JP',sans-serif;
+    line-height: 1.9;
+    -webkit-font-smoothing: antialiased;
+    color-scheme: light;
+    forced-color-adjust: none;
+    -webkit-box-shadow: inset 0px 0px;
+    box-shadow: inset 0px 0px;
+  }
+
+  .wrap{max-width:720px;margin:0 auto;padding:0 20px 80px;}
+  h1,h2,h3{font-family:'Zen Maru Gothic',sans-serif;margin:0;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:56px 20px 40px;
+    max-width:720px;margin:0 auto;
+    text-align:left;
+  }
+  .eyebrow{
+    display:inline-block;
+    font-family:'Zen Maru Gothic',sans-serif;
+    font-weight:700;
+    font-size:13px;
+    letter-spacing:.08em;
+    color:var(--teal-deep);
+    background:#E4F0EC;
+    padding:6px 14px;
+    border-radius:999px;
+    margin-bottom:18px;
+  }
+  .hero h1{
+    font-size:clamp(28px,7vw,40px);
+    font-weight:900;
+    line-height:1.4;
+    color:var(--ink);
+  }
+  .hero h1 span{color:var(--teal);}
+  .hero p.lead{
+    margin-top:16px;
+    font-size:15.5px;
+    color:var(--ink-soft);
+    max-width:52ch;
+  }
+
+  /* chat bubble mock */
+  .phone{
+    margin-top:32px;
+    background:linear-gradient(180deg,#EAF3F0,#F7F1E4);
+    border:1px solid var(--line);
+    border-radius:24px;
+    padding:22px 18px 26px;
+  }
+  .phone .bar{display:flex;gap:6px;margin-bottom:14px;}
+  .phone .bar span{width:7px;height:7px;border-radius:50%;background:#D8CDB6;}
+  .bubble{
+    background:#fff;
+    border-radius:20px 20px 20px 4px;
+    padding:12px 16px;
+    max-width:78%;
+    font-size:14.5px;
+    box-shadow:0 2px 6px rgba(0,0,0,.05);
+    margin-bottom:10px;
+  }
+  .bubble.me{
+    margin-left:auto;
+    background:var(--teal);
+    color:#fff;
+    border-radius:20px 20px 4px 20px;
+  }
+  .emoji-big{font-size:30px;line-height:1;vertical-align:middle;margin-left:4px;}
+
+  /* ---------- SECTION CARD ---------- */
+  .card{
+    background:#fff !important;
+    color:var(--ink) !important;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:26px 22px;
+    margin:20px 0;
+  }
+  .section-title{
+    display:flex;align-items:center;gap:10px;
+    font-size:19px;font-weight:700;color:var(--teal-deep);
+    margin-bottom:14px;
+  }
+  .section-title .dot{
+    width:8px;height:8px;border-radius:50%;background:var(--coral);flex:none;
+  }
+  p{margin:0 0 12px;font-size:15px;}
+  p:last-child{margin-bottom:0;}
+  ul.plain{margin:0 0 12px;padding-left:0;list-style:none;}
+  ul.plain li{
+    padding-left:22px;position:relative;margin-bottom:8px;font-size:14.5px;
+  }
+  ul.plain li::before{
+    content:"・";position:absolute;left:0;color:var(--coral);
+  }
+
+  /* ---------- 3 STEP OVERVIEW ---------- */
+  .overview{display:grid;gap:12px;margin-top:6px;}
+  .ov-item{
+    display:flex;gap:14px;align-items:flex-start;
+    background:var(--paper-soft);
+    border-radius:14px;padding:14px 16px;
+  }
+  .ov-num{
+    font-family:'Zen Maru Gothic',sans-serif;font-weight:900;
+    font-size:20px;color:#fff;background:var(--coral);
+    width:32px;height:32px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;flex:none;
+  }
+  .ov-item p{font-size:14.5px;margin:0;padding-top:4px;}
+
+  /* ---------- EXPRESSION GRID ---------- */
+  .expr-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px;
+  }
+  @media(max-width:480px){.expr-grid{grid-template-columns:repeat(3,1fr);}}
+  .expr-chip{
+    background:var(--paper-soft);
+    border-radius:12px;
+    padding:10px 4px;
+    text-align:center;
+    font-size:12px;
+  }
+  .expr-chip .e{font-size:22px;display:block;margin-bottom:4px;}
+
+  /* ---------- TIMELINE ---------- */
+  .timeline{position:relative;margin-top:30px;padding-left:34px;}
+  .timeline::before{
+    content:"";position:absolute;left:15px;top:6px;bottom:6px;width:2px;
+    background:repeating-linear-gradient(180deg,var(--line) 0 6px,transparent 6px 12px);
+  }
+  .step{position:relative;margin-bottom:34px;}
+  .step:last-child{margin-bottom:0;}
+  .step-num{
+    position:absolute;left:-34px;top:0;
+    width:32px;height:32px;border-radius:50%;
+    background:var(--teal);color:#fff;
+    font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:14px;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 0 0 6px var(--paper);
+  }
+  .step h3{
+    font-size:16.5px;font-weight:700;color:var(--ink);
+    margin-bottom:8px;padding-top:2px;
+  }
+  .step p{font-size:14.5px;}
+
+  /* ---------- PROMPT BOX ---------- */
+  .prompt{
+    background:var(--paper-soft);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:16px 16px 14px;
+    margin:12px 0;
+    position:relative;
+  }
+  .prompt .label{
+    font-size:11.5px;font-weight:700;color:var(--teal-deep);
+    letter-spacing:.05em;margin-bottom:6px;display:block;
+  }
+  .prompt pre{
+    white-space:pre-wrap;word-break:break-word;
+    font-family:'Noto Sans JP',sans-serif;
+    font-size:13.5px;color:var(--ink);
+    margin:0 0 10px;line-height:1.8;
+  }
+  .copy-btn{
+    border:1px solid var(--teal);
+    background:#fff;color:var(--teal-deep);
+    font-family:'Noto Sans JP',sans-serif;
+    font-size:12.5px;font-weight:700;
+    padding:7px 14px;border-radius:999px;
+    cursor:pointer;transition:.15s;
+  }
+  .copy-btn:hover{background:var(--teal);color:#fff;}
+  .copy-btn.copied{background:var(--teal-deep);color:#fff;border-color:var(--teal-deep);}
+
+  /* mini expression prompt list */
+  .expr-prompts{margin-top:10px;}
+  .expr-prompt-row{
+    display:grid;grid-template-columns:88px 1fr;gap:10px;
+    padding:9px 0;border-top:1px solid var(--line);
+    font-size:13.5px;
+  }
+  .expr-prompt-row:first-child{border-top:none;}
+  .expr-prompt-row .name{font-weight:700;color:var(--teal-deep);}
+  .expr-prompt-row .name .e{margin-right:4px;}
+
+  /* checklist */
+  .checklist{margin-top:10px;}
+  .check-row{
+    display:flex;gap:10px;align-items:flex-start;
+    padding:7px 0;font-size:14px;
+  }
+  .check-row .box{
+    width:18px;height:18px;border-radius:5px;border:2px solid var(--coral);
+    flex:none;margin-top:2px;
+  }
+
+  /* section header (solid bar) */
+  .bar-title{
+    background:var(--teal);color:#fff;
+    font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:16.5px;
+    padding:12px 18px;border-radius:12px;
+    margin:34px 0 16px;
+  }
+
+  /* CTA */
+  .cta{
+    margin-top:34px;
+    border-radius:20px;
+    overflow:hidden;
+    border:1px solid var(--line);
+  }
+  .cta .body{
+    background:var(--paper-soft);padding:22px 20px;font-size:13.5px;color:var(--ink);
+  }
+  .cta .body p{font-size:13.5px;margin-bottom:10px;}
+  .cta .body p:last-child{margin-bottom:0;}
+  .cta a.btn{
+    display:block;text-align:center;
+    background:var(--coral);color:#fff;text-decoration:none;
+    font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:16px;
+    padding:18px;
+    transition:.15s;
+  }
+  .cta a.btn:hover{background:var(--coral-deep);}
+  .cta a.btn::after{content:" ▶";}
+	
+	
+	/* ---------- CTA ---------- */
+  .cta{
+    text-align:center;
+    padding:44px 0 60px;
+  }
+  .cta h2{
+    font-size:23px;
+    font-weight:900;
+    margin-bottom:12px;
+  }
+  .cta p{
+    color:var(--ink-soft);
+    font-size:15.5px;
+    margin-bottom:22px;
+  }
+  .cta-mascots{
+    font-size:34px;
+    margin-bottom:8px;
+  }
+  .follow-btn{
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background-color: #000DA2;
+    color: #fff;
+    text-decoration: none;
+    font-family: "Zen Maru Gothic",sans-serif;
+    font-weight: 700;
+    font-size: 17px;
+    padding: 16px 34px;
+    border-radius: 999px;
+    box-shadow: inset 0 6px 0 var( --cap-red-deep #273A7A;
+    -webkit-box-shadow: inset 0 6px 0 var( --cap-red-deep #273A7A;
+    text-shadow: 0px 0px #2E3BC9;
+  }
+  .handle{
+    margin-top:14px;
+    font-size:15px;
+    color:var(--ink-soft);
+    font-weight:500;
+  }
+
+  footer{
+    text-align:center;color:var(--ink-soft);font-size:12px;
+    margin-top:40px;
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+
+  <h1>これ私が作ったの😲!?<br><span>LINE絵文字<br>
+  つくる・販売スタートブック</span> </h1>
+
+	<img src="images/top.png" style="width:100%; border-radius:14px;">
+
+
+ 
+
+<div class="wrap">
+
+  <div class="card">
+       <p>「LINE絵文字を作ってみたいけど、私、絵心ないし…」 そんな風に諦めていませんか？ 実は今、AIを使えば誰でもサクッと自分だけのイラストが作れちゃう時代なんです！&nbsp;</p>
+    <p>この記事では、普段使っているLINEのAI機能「Agent i」を使ってイラストを作り、LINE絵文字として申請・販売するまでのステップを、順番に分かりやすく解説していきますね。<br>
+      <br>
+難しい専用アプリは一切不要！いつものLINEから気軽に始められるのが、初心者さんにも嬉しいポイントです✨<br>
+<br>
+    「副業って何から始めたらいいの？」 「私に売れるものなんてないよ〜」 と悩んでいる方も、まずは「小さな商品をひとつ作って売ってみる」という最初のステップとして、とっても挑戦しやすい内容になっています。</p>
+
+</div>
+
+  <div class="card">
+    <div class="section-title"><span class="dot"></span>３つのステップ</div>
+    <p>LINE絵文字を作って販売するまでにやるステップ3つです。</p>
+    <div class="overview">
+      <div class="ov-item"><div class="ov-num">1</div><p>Agent iで絵文字のイラストを作る</p></div>
+      <div class="ov-item"><div class="ov-num">2</div><p>LINE絵文字用に画像を加工する</p></div>
+      <div class="ov-item"><div class="ov-num">3</div><p>LINE Creators Marketから申請する</p></div>
+    </div>
+    <p style="margin-top:14px;">はじめは「難しそう…」と思うかもしれませんが、大丈夫。初めてでも出来ます。まずは一番楽しい、イラスト作りからスタートです。</p>
+  </div>
+
+  <div class="bar-title">STEP</div>
+
+  <div class="timeline">
+
+    <div class="step">
+      <div class="step-num">1</div>
+      <h3>　まずは「どんな絵文字を作るか」を決めよう！</h3>
+      <p>AIにイラストをお願いする前に、まずは「どんな表情の絵文字を作るか」をリストアップしておくと、その後の作業がとってもスムーズになりますよ✨ LINE絵文字は、デザインが可愛いことはもちろんですが、「普段の会話で使いやすいかどうか」がすごく大切なんです。例えば、こんな16種類が定番でおすすめです。</p>
+      <div class="expr-grid">
+        <div class="expr-chip"><span class="e">😊</span>笑顔</div>
+        <div class="expr-chip"><span class="e">😆</span>大笑い</div>
+        <div class="expr-chip"><span class="e">😢</span>泣く</div>
+        <div class="expr-chip"><span class="e">😠</span>怒る</div>
+        <div class="expr-chip"><span class="e">😲</span>びっくり</div>
+        <div class="expr-chip"><span class="e">😞</span>困る</div>
+        <div class="expr-chip"><span class="e">😴</span>眠い</div>
+        <div class="expr-chip"><span class="e">💕</span>ハート</div>
+        <div class="expr-chip"><span class="e">🥺</span>お願い</div>
+        <div class="expr-chip"><span class="e">👌</span>OK</div>
+        <div class="expr-chip"><span class="e">🙏</span>ありがとう</div>
+        <div class="expr-chip"><span class="e">🙇</span>ごめんね</div>
+        <div class="expr-chip"><span class="e">☀️</span>おはよう</div>
+        <div class="expr-chip"><span class="e">🌙</span>おやすみ</div>
+        <div class="expr-chip"><span class="e">💪</span>がんばれ</div>
+        <div class="expr-chip"><span class="e">🥰</span>うれしい</div>
+      </div>
+      <p style="margin-top:14px;">最初から「よし、40個フルで作るぞ！」と気合を入れすぎると、途中で大変になってしまいますよね。まずは、ご自身が普段のLINEで「これよく使うな〜」と思うリアルな表情から作ってみましょう😊</p>
+    </div>
+
+    <div class="step">
+      <div class="step-num">2</div>
+      <h3>　Agent iで基本のキャラクター作り</h3>
+      <p>「かわいい猫描いて！」だけだと、AIは毎回違う顔を描いちゃう…💦 そんな時は、最初にキャラクターの特徴を細かく指定するのがコツです！</p>
+      <p>今回は「白キジ猫」で作ってみます🐈（おまめ風！） 👇下の文章はコピペして使ってOK！猫種や色は自分好みに変えてみてくださいね。&nbsp;</p>
+<div class="prompt">
+        <span class="label">プロンプト例</span>
+        <pre id="p-base">LINE絵文字として使用するイラストを作ってください。
+
+白キジ猫の顔を正面から描いてください。
+
+・白背景
+・顔を大きく配置
+・丸くて可愛い顔
+・白くふわふわした毛
+・黒く丸い目
+・小さなピンクの鼻
+・シンプルなアイコン風
+・線は太めではっきり
+・小さく表示しても表情が分かるデザイン
+・細かすぎる装飾は入れない
+・文字は入れない
+
+LINE絵文字として使いやすい、シンプルで見やすいデザインにしてください。</pre>
+        <button class="copy-btn" onclick="copyText('p-base', this)">コピーする</button>
+      </div>
+      <p>生成された中から「この子！」という基本デザインを決めたら、それを基準に表情違いをどんどん作っていきますよ〜💪✨</p>
+    </div>
+
+    <div class="step">
+      <div class="step-num">3</div>
+      <h3>　16種類の表情を作ろう</h3>
+      <p>LINE絵文字は小さく表示されるので、少しの変化じゃ伝わりません💦 「見た瞬間に感情が分かる！」くらい、思い切って表情を変えるのがポイント👍<br>
+👉 指示のコツ：「基本デザインは変えずに、〜」と続けてAgent iに伝えます。<br>
+      💡 AIあるある：キャラの顔が変わっちゃったら？ 何枚も作っていると「あれ？最初の猫と顔が違う…」となること、よくありますよね。 そんな時は、違和感のある画像だけ作り直すのがセットとしてまとめるコツ！✨</p>
+      <div class="expr-prompts">
+        <div class="expr-prompt-row"><div class="name"><span class="e">😊</span>笑顔</div><div>目を少し細めて口を開けた、うれしそうな笑顔にしてください。</div></div>
+        <div class="expr-prompt-row"><div class="name"><span class="e">😆</span>大笑い</div><div>目を閉じて口を大きく開けて笑っている表情にしてください。</div></div>
+        <div class="expr-prompt-row"><div class="name"><span class="e">😢</span>泣く</div><div>悲しそうな表情で、大粒の涙を流している顔にしてください。</div></div>
+        <div class="expr-prompt-row"><div class="name"><span class="e">😠</span>怒る</div><div>眉を下げて、ぷくっと怒っていることが一目で分かる表情にしてください。</div></div>
+        <div class="expr-prompt-row"><div class="name"><span class="e">😲</span>びっくり</div><div>目を大きく開き、口を丸く開けた驚いた表情にしてください。</div></div>
+        <div class="expr-prompt-row"><div class="name"><span class="e">😞</span>困る</div><div>眉を下げて、少し困っている表情にしてください。</div></div>
+        <div class="expr-prompt-row"><div class="name"><span class="e">😴</span>眠い</div><div>目を半分閉じて、眠そうな表情にしてください。</div></div>
+        <div class="expr-prompt-row"><div class="name"><span class="e">💕</span>ハート</div><div>うれしそうな笑顔にして、顔の横にシンプルなハートを1つ入れてください。</div></div>
+        <div class="expr-prompt-row"><div class="name"><span class="e">🥺</span>お願い</div><div>目をうるうるさせて、お願いしているような可愛い表情にしてください。</div></div>
+        <div class="expr-prompt-row"><div class="name"><span class="e">👌</span>OK</div><div>明るい笑顔で、OKという気持ちが伝わるポーズにしてください。</div></div>
+        <div class="expr-prompt-row"><div class="name"><span class="e">🙏</span>ありがとう</div><div>目を細めた優しい笑顔で、感謝が伝わる表情にしてください。文字は入れないでください。</div></div>
+        <div class="expr-prompt-row"><div class="name"><span class="e">🙇</span>ごめんね</div><div>申し訳なさそうに眉を下げ、少ししょんぼりした表情にしてください。</div></div>
+        <div class="expr-prompt-row"><div class="name"><span class="e">☀️</span>おはよう</div><div>元気いっぱいの明るい笑顔にしてください。文字は入れないでください。</div></div>
+        <div class="expr-prompt-row"><div class="name"><span class="e">🌙</span>おやすみ</div><div>目を閉じて気持ちよさそうに眠っている表情にしてください。</div></div>
+        <div class="expr-prompt-row"><div class="name"><span class="e">💪</span>がんばれ</div><div>元気いっぱいの表情で応援していることが伝わるポーズにしてください。</div></div>
+        <div class="expr-prompt-row"><div class="name"><span class="e">🥰</span>うれしい</div><div>目をキラキラさせて、とても喜んでいることが一目で分かる表情にしてください。</div></div>
+      </div>
+      <p style="margin-top:14px;font-weight:700;color:var(--teal-deep);font-size:14px;">👀ここをチェック！</p>
+      <p>耳、目、鼻の形や大きさ 顔の輪郭や毛の色 線の太さやイラストのタッチ 全部並べた時に「同じキャラ」に見えるか、しっかり確認してみてね🍄</p>
+    </div>
+
+    <div class="step">
+      <div class="step-num">4</div>
+      <h3>　画像をスマートフォンに保存する</h3>
+      <p>気に入ったイラストができたら、スマートフォンに保存します。後から分からなくならないように、「笑顔」「泣く」「怒る」「眠い」など、自分で順番を決めて整理しておくと、その後の作業が楽になります。画像が揃ったら、次はLINE絵文字として登録できる形に加工していきます。</p>
+    </div>
+
+    <div class="step">
+      <div class="step-num">5</div>
+      <h3>　背景を透明にする</h3>
+      <p>Agent iで白背景のイラストを作っても、「白い背景」と「透明な背景」は別物です。LINE絵文字として使用する画像は、イラスト以外の背景を透明にしたPNG画像にしておきます。</p>
+      <ul class="plain">
+        <li>作った画像を読み込む</li>
+        <li>背景を削除する</li>
+        <li>イラストまで消えていないか確認する</li>
+        <li>PNG形式で保存する</li>
+      </ul>
+      <p>今回のように白い猫を使う場合は要注意。背景も白、猫の毛も白なので、背景削除をしたときに毛の一部まで消えてしまうことがあります。保存する前に、耳や毛の輪郭を拡大して確認してください。</p>
+    </div>
+
+    <div class="step">
+      <div class="step-num">6</div>
+      <h3>　LINE絵文字用のサイズに変更する</h3>
+      <p>背景を透明にしたら、次にLINE絵文字用のサイズへ変更します。通常のLINE絵文字の画像サイズは「180×180px」です。Canvaなどのアプリで180×180pxのキャンバスを作り、その中にイラストを配置します。</p>
+      <p>小さく配置しすぎると、実際にLINEで使ったときにさらに小さく見えてしまいます。できるだけ絵文字が見やすい大きさになるように配置してください。作った絵文字画像をすべて180×180pxに揃えてPNG形式で保存します。</p>
+    </div>
+
+    <div class="step">
+      <div class="step-num">7</div>
+      <h3>　トークルームタブ画像を作る</h3>
+      <p>絵文字本体とは別に、「96×74px」のトークルームタブ画像も1枚用意します。これは、LINEで絵文字を選ぶときに表示される小さな画像です。今回なら、一番分かりやすい「笑顔のポメラニアン」を使えばOK。96×74pxにサイズを調整し、こちらもPNG形式で保存しておきます。</p>
+    </div>
+
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span class="dot"></span>登録前に画像をチェック</div>
+    <div class="checklist">
+      <div class="check-row"><div class="box"></div>絵文字画像のサイズが揃っている</div>
+      <div class="check-row"><div class="box"></div>必要な個数が揃っている</div>
+      <div class="check-row"><div class="box"></div>トークルームタブ画像を用意した</div>
+      <div class="check-row"><div class="box"></div>背景が透明になっている</div>
+      <div class="check-row"><div class="box"></div>PNG形式で保存している</div>
+      <div class="check-row"><div class="box"></div>小さく表示しても表情が分かる</div>
+      <div class="check-row"><div class="box"></div>全部並べても同じキャラクターに見える</div>
+    </div>
+    <p style="margin-top:12px;">ここまでできたら、画像の準備は完了です。さあ、LINE Creators Marketへ！</p>
+  </div>
+
+  <div class="bar-title">LINE Creators Marketで申請する</div>
+
+  <div class="timeline">
+
+    <div class="step">
+      <div class="step-num">8</div>
+      <h3>　LINE Creators Marketにログインする</h3>
+      <p>WEBブラウザからLINE Creators Marketにアクセスします。LINEアカウントでログインし、クリエイター登録がまだの場合は必要な情報を入力して登録します。登録ができたら、「マイページ」→「新規登録」→「絵文字」と進みます。ここから販売する絵文字の情報を入力していきます。</p>
+    </div>
+
+    <div class="step">
+      <div class="step-num">9</div>
+      <h3>タイトル・説明文を入力する</h3>
+      <p>「タイトルって何を書けばいいの？」「説明文が思いつかない」と迷う人もいると思いますが、難しく考えなくて大丈夫です。今回の白いポメラニアンなら、例えばこんな感じです。</p>
+      <div class="prompt">
+        <span class="label">入力例</span>
+        <pre id="p-title">タイトル例：ふわふわ白ポメの毎日絵文字
+
+説明文例：ふわふわ白キジ猫の可愛い絵文字です。笑ったり泣いたり怒ったり、毎日のLINEで使いやすい表情を集めました。
+
+クリエイター名例：あなたの好きな名前(活動名や屋号があれば、それでもOK)</pre>
+        <button class="copy-btn" onclick="copyText('p-title', this)">コピーする</button>
+      </div>
+      <p>タイトルや説明文は、「何の絵文字なのか」「どんな人が使いやすいのか」が分かる内容にしておくと、購入する側にも伝わりやすくなります。</p>
+    </div>
+
+    <div class="step">
+      <div class="step-num">10</div>
+      <h3>　作った画像をアップロードする</h3>
+      <p>販売情報を入力したら、絵文字本体の画像とトークルームタブ画像をアップロードします。アップロードが終わったら、必ずプレビューを確認してください。作っているときは可愛く見えても、LINEで使うサイズにすると「目が小さすぎて分からない」「泣いているのか笑っているのか分からない」ということがあります。気になるものがあれば、申請する前に修正しておきます。</p>
+    </div>
+
+    <div class="step">
+      <div class="step-num">11</div>
+      <h3>　AIを使って作ったことを正しく申告する</h3>
+      <p>登録画面にAI生成物について確認する項目が表示されている場合は、内容を確認し、実際の制作方法に合わせて正しく申告します。申請画面や項目の内容は今後変更される可能性があるため、実際に登録するときに表示されている案内を必ず確認してください。AIで作った画像だから何でも販売していい、ということではありません。AIを使っていても、著作権や商標など第三者の権利には注意が必要です。</p>
+    </div>
+
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span class="dot"></span>審査前の最終チェック</div>
+    <p>リクエストボタンを押す前に、もう一度確認します。特にAIでイラストを作る場合は、次の点を確認してください。</p>
+    <div class="checklist">
+      <div class="check-row"><div class="box"></div>有名キャラクターに似すぎていないか</div>
+      <div class="check-row"><div class="box"></div>企業ロゴが入っていないか</div>
+      <div class="check-row"><div class="box"></div>実在する人物の顔を無断で使用していないか</div>
+      <div class="check-row"><div class="box"></div>他人の作品をそのまま真似していないか</div>
+      <div class="check-row"><div class="box"></div>文字を入れた場合は誤字がないか</div>
+      <div class="check-row"><div class="box"></div>小さく表示しても見やすいか</div>
+      <div class="check-row"><div class="box"></div>日常会話で使いやすい内容になっているか</div>
+    </div>
+    <p style="margin-top:12px;">例えば「○○のキャラクターそっくりにして」「○○先生の絵柄で描いて」といった、特定のキャラクターや作家さんの表現に寄せる指示は避けた方が安心です。オリジナルのキャラクターとして作ることを意識しましょう。</p>
+  </div>
+
+  <div class="timeline">
+    <div class="step">
+      <div class="step-num">12</div>
+      <h3>　いよいよ審査リクエスト！</h3>
+      <p>すべての確認が終わったら、LINEへ審査をリクエストしましょう！ここで販売基準を満たしているかのチェックが入ります。 もし「ここを直してください」とリジェクト（差し戻し）されてしまっても、落ち込まなくて大丈夫です！そこで終わりではありません。指摘された部分を修正して、何度でも再申請できます。デザインの現場でも修正は日常茶飯事なので、焦らずサクッと直してしまいましょう😊</p>
+    </div>
+    <div class="step">
+      <div class="step-num">13</div>
+      <h3>　審査に通ったら販売開始！</h3>
+      <p>無事に審査を通過したら、マイページから「リリース」ボタンを押します。これで、あなたが作ったLINE絵文字の販売スタートです！✨&nbsp;</p>
+      <p>&nbsp;最初は「AIで可愛い絵ができた！」という楽しさから始まると思いますが、せっかくならそこで終わらせず、【AIで作る ➔ 商品として整える ➔ 販売する】という一連の流れを、ぜひ一度経験してみてください。&nbsp;</p>
+      <p>&nbsp;ここでの目的は「爆売れするかどうか」だけではありません。「自分で商品をゼロからひとつ作って、販売するところまでやり切った」という経験が、あなたの中にしっかりと残ります。これは、これからAIを使って何かを始めたい人にとって、ものすごく大きな一歩になりますよ</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span class="dot"></span>作った後に</div>
+    <p>LINE絵文字は、ショップに並べただけで勝手にどんどん売れていく…なんて甘いものではありません。WebデザインやSNSの運用でも同じですが、作った後に「どうやって知ってもらうか（導線づくり）」を考えることがすごく大切です。<br>
+「どの表情が好き？」とフォロワーさんにアンケートを取ってみる
+
+また、おまめのような「白キジ猫」で作ったら、次は「柴犬シリーズ」「うさぎシリーズ」、さらには「季節限定シリーズ」と横展開していくのもおすすめです。一度作り方のベース（プロンプトなど）を固めてしまえば、次からはゼロから考える手間が省けて効率的ですよ✨</p>
+  </div>
+
+<div class="card">
+  <div class="section-title"><span class="dot"></span>AIを使えば「商品を作る」ができる</div>
+  <p>ここで私から一番お伝えしたいのは、「LINE絵文字を作ればAIで不労所得！必ず稼げます！」みたいな煽りではありません。AIは、ポチッと押すだけで自動的にお金を生み出してくれる魔法の道具ではないからです。（ここはお約束として、正直にお伝えしますね！）
+    
+    ただ、「自分は絵が描けないから…」と諦めていた人でも、AIを相棒にすることでアイデアを形にしやすくなったのは紛れもない事実です。「絵が描けない ➔ 作れない ➔ 販売できない」という壁を、「AIにベースを作ってもらう ➔ 自分でデザインを整える ➔ 販売する」というステップに変えていける。ここが、今のAI活用の本当に面白いところだと思っています。</p>
+  <p>「AIを使って何か作ってみたい」と思っていた方は、ぜひ楽しみながら、まずは【1セット完成させる】ところから挑戦してみてください。絵が描けなくても大丈夫。今は、あなたのアイデアを形にしてくれるAIという強い味方がいますからね😊 </p>
+</div>
+
+  <div class="card">
+
+ 	<!-- /* ---------- 岩瀬さんの ---------- */
+  <div class="cta">
+    <div class="body">
+      <p>※50代でもできるAIを活用した副業を発信しています。</p>
+      <p>副業ってなんか怪しい 本当に収入があるの？ やってみたいけど何をどうしたらいいかわからない こんな風に思って今まで簡単そうなノウハウや動画を集めて何もしない私でした</p>
+      <p>でも、やり方を知って正しく行動したらびっくりするほど生活が一変しました。特別なスキルがなくてもあなたの経験が武器になります。</p>
+      <p>パソコンが苦手な私でも毎月パート代の5倍の収入を得られるようになった方法をご紹介しています。</p>
+      <p>本気で毎月20万以上増やしたい方には本気でそれを教えるためのサポート会も無料でおこなっています。知りたい方のみ、下のボタンをタップしてください。</p>
+    </div>
+    <a class="btn" href="https://sub.aione.co.jp/line/open/T7Lh0xUnKjYO?mtid=A9ss8hIDKYFo" target="_blank" rel="noopener">ここをタップしてください</a>
+  </div>
+	
+	
+
+  /* ---------- 岩瀬さんの ---------- */
+-->
+	
+	  <div class="cta">
+
+<h2>できたら、ぜひコメントで教えてください。</h2>
+    
+      <a class="follow-btn" href="https://www.instagram.com/kiinoco.omame.ai" target="_blank" rel="noopener">Instagramをフォローする</a>
+      <div class="handle">おまめときの子🍄 <b>@kiinoco.omame.ai</b></div>
+    
+  </div>
+	
+
+
+</div>
+
+<script>
+function copyText(id, btn){
+  const text = document.getElementById(id).innerText;
+  function done(){
+    const original = btn.textContent;
+    btn.textContent = 'コピーしました';
+    btn.classList.add('copied');
+    setTimeout(()=>{btn.textContent = original; btn.classList.remove('copied');}, 1800);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(()=>{fallbackCopy(text,done);});
+  } else {
+    fallbackCopy(text, done);
+  }
+}
+function fallbackCopy(text, done){
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  try{ document.execCommand('copy'); }catch(e){}
+  document.body.removeChild(ta);
+  done();
+}
+</script>
+
+</body>
+</html>
